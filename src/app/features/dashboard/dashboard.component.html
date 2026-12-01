@@ -84,6 +84,19 @@
               Atendido
             </button>
 
+            <a
+              *ngIf="turno.estado === 'confirmado'"
+              mat-icon-button
+              class="btn-whatsapp"
+              [href]="linkWhatsapp(turno)"
+              target="_blank"
+              rel="noopener"
+              aria-label="Avisar al cliente por WhatsApp"
+              title="Avisar por WhatsApp"
+            >
+              <mat-icon>chat</mat-icon>
+            </a>
+
             <button
               mat-icon-button
               color="warn"

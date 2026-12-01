@@ -73,6 +73,8 @@
             inputmode="numeric"
           >
 
+          <mat-hint>Con código de área, sin 0 ni 15 (ej. 3425491346)</mat-hint>
+
           <mat-error
             *ngIf="turnoForm.get('telefono')?.hasError('required')">
 

@@ -5,6 +5,7 @@ import { map } from 'rxjs/operators';
 
 import { TurnoService } from '../../core/services/turno.service';
 import { ServicioService } from '../../core/services/servicio.service';
+import { WhatsappService } from '../../core/services/whatsapp.service';
 import { Turno } from '../../core/models/turno.model';
 
 import { GestorServiciosComponent } from './gestor-servicios/gestor-servicios.component';
@@ -37,6 +38,7 @@ export class DashboardComponent {
 
   private turnoService = inject(TurnoService);
   private servicioService = inject(ServicioService);
+  private whatsappService = inject(WhatsappService);
   private snackBar = inject(MatSnackBar);
 
   /**
@@ -53,9 +55,36 @@ export class DashboardComponent {
     )
   );
 
+  /**
+   * Confirma el turno y abre WhatsApp con el aviso listo para
+   * enviar al cliente. La ventana se abre dentro del clic (antes
+   * de esperar a Firestore) para que el navegador no la bloquee.
+   */
   async confirmar(turno: Turno): Promise<void> {
 
-    await this.cambiarEstado(turno, 'confirmado');
+    const ventana = window.open('', '_blank');
+
+    if (ventana) {
+      ventana.opener = null;
+    }
+
+    const confirmado = await this.cambiarEstado(turno, 'confirmado');
+
+    if (!ventana) {
+      return;
+    }
+
+    if (confirmado) {
+      ventana.location.href = this.linkWhatsapp(turno);
+    } else {
+      ventana.close();
+    }
+
+  }
+
+  linkWhatsapp(turno: Turno): string {
+
+    return this.whatsappService.armarLink(turno);
 
   }
 
@@ -170,13 +199,15 @@ export class DashboardComponent {
   private async cambiarEstado(
     turno: Turno,
     estado: Turno['estado']
-  ): Promise<void> {
+  ): Promise<boolean> {
 
     try {
 
       await this.turnoService.actualizarEstado(turno.id, estado);
 
       this.mostrarMensaje(`Turno ${estado}`);
+
+      return true;
 
     } catch (err: unknown) {
 
@@ -186,6 +217,8 @@ export class DashboardComponent {
         'Ocurrió un error al actualizar',
         'error-snackbar'
       );
+
+      return false;
 
     }
 

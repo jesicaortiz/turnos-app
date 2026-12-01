@@ -118,7 +118,9 @@ mat-chip.chip-cancelado {
   --mdc-chip-elevated-container-color: var(--color-error);
 
 }
-
+.btn-whatsapp {
+  --mdc-icon-button-icon-color: var(--color-success);
+}
 @media (max-width: 600px) {
 
   .turnos-grid {
