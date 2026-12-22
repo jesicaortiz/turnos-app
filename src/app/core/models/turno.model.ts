@@ -14,6 +14,8 @@ export interface Turno {
 
   servicio: string;
 
+  servicioId?: string;
+
   fecha: string;
 
   hora: string;
