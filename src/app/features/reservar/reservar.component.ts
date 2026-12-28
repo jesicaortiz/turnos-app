@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Servicio } from '../../core/models/servicio.model';
 
 import {
   ReactiveFormsModule,
@@ -252,6 +253,8 @@ export class ReservarComponent {
     const hora =
       this.turnoForm.value.hora;
 
+    const servicio: Servicio = this.turnoForm.value.servicio;
+
     const turno: Omit<Turno, 'id'> = {
 
       nombre:
@@ -260,8 +263,9 @@ export class ReservarComponent {
       telefono:
         this.turnoForm.value.telefono,
 
-      servicio:
-        this.turnoForm.value.servicio,
+      servicio: servicio.nombre,
+
+      servicioId: servicio.id,
 
       fecha,
 
