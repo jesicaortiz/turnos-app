@@ -2,6 +2,10 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Servicio } from '../../core/models/servicio.model';
+import {
+  celularArgentinoValidator,
+  normalizarCelularArgentino
+} from '../../shared/validators/telefono-argentino.validator';
 
 import {
   ReactiveFormsModule,
@@ -90,8 +94,7 @@ export class ReservarComponent {
       telefono: [
         '',
         [
-          Validators.required,
-          Validators.pattern(/^[0-9]{8,15}$/)
+    Validators.required, celularArgentinoValidator()
         ]
       ],
 
@@ -261,7 +264,7 @@ export class ReservarComponent {
         this.turnoForm.value.nombre,
 
       telefono:
-        this.turnoForm.value.telefono,
+        normalizarCelularArgentino(this.turnoForm.value.telefono),
 
       servicio: servicio.nombre,
 
